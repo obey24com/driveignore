@@ -7,15 +7,17 @@ folders and tells Google Drive for desktop to leave them alone. Your projects st
 and keep working normally. Drive simply stops uploading `.git`, `node_modules`, build output and `.env`
 files, so it stops showing "Syncing 48,213 files" for hours.
 
-**[Download DriveIgnore for Mac](https://github.com/obey24com/driveignore/releases/latest)** (free, see the [easy install guide](#easy-install-no-coding-needed-about-2-minutes))
+**[Download DriveIgnore for Mac](https://github.com/obey24com/driveignore/releases/latest)** (free, for Apple silicon Macs with macOS 15 or newer, see the [easy install guide](#easy-install-no-coding-needed-about-2-minutes))
 
-![macOS 15+](https://img.shields.io/badge/macOS-15%2B-black) ![Swift 6](https://img.shields.io/badge/Swift-6-orange) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![No account needed](https://img.shields.io/badge/account-not%20needed-green)
+More about the app, with an example of each mode: [obey24.com/en/driveignore](https://obey24.com/en/driveignore)
+
+![macOS 15+](https://img.shields.io/badge/macOS-15%2B-black) ![Apple silicon](https://img.shields.io/badge/Apple%20silicon-arm64-black) ![Swift 6](https://img.shields.io/badge/Swift-6-orange) ![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![No account needed](https://img.shields.io/badge/account-not%20needed-green)
 
 ---
 
 ## The problem
 
-If you keep projects in Google Drive (or Drive is where your Documents folder lives), you have probably seen:
+If you keep projects in Google Drive, you have probably seen:
 
 - Google Drive **syncing forever** or **stuck on "Syncing…"** after `npm install`, `pnpm install` or `git clone`
 - **Google Drive using high CPU** on a Mac while it uploads tens of thousands of tiny files
@@ -78,7 +80,7 @@ asks first, and Shared drives are off by default.
 
 ### Easy install (no coding needed, about 2 minutes)
 
-You need a Mac with macOS 15 Sequoia or newer and
+You need a Mac with Apple silicon (M1 or newer), macOS 15 Sequoia or newer, and
 [Google Drive for desktop](https://www.google.com/drive/download/) installed and signed in.
 
 **Step 1: Download.** Open the [latest release](https://github.com/obey24com/driveignore/releases/latest)
@@ -126,7 +128,7 @@ xattr -dr com.apple.quarantine /Applications/DriveIgnore.app
 
 ### Build from source
 
-No warning appears when you build the app yourself. Requires macOS 15 or later and Xcode or the Command Line
+No warning appears when you build the app yourself. Requires an Apple silicon Mac, macOS 15 or later and Xcode or the Command Line
 Tools (`xcode-select --install`).
 
 ```bash
@@ -170,13 +172,20 @@ Choose *Sync everything* in its menu. DriveIgnore removes the flag and Drive upl
 The flag belongs to Apple's File Provider framework, which current Dropbox, OneDrive and iCloud Drive clients
 also use, but DriveIgnore currently only looks inside Google Drive folders and is only tested with Google Drive.
 
+**Does it work on Intel Macs?**
+No. The download contains only an Apple silicon (arm64) build.
+
+**Does it cover Desktop and Documents, or a mirrored My Drive?**
+No. DriveIgnore looks in `~/Library/CloudStorage`, where Google Drive for desktop streams files. Desktop,
+Documents and mirrored folders elsewhere on your Mac are not covered.
+
 **What if I uninstall DriveIgnore?**
 Folders you kept local stay local. To sync one again, remove the flag:
 `xattr -d 'com.apple.fileprovider.ignore#P' <folder>`.
 
 **Why not just move my projects out of Google Drive?**
-That works too. DriveIgnore is for people who want their projects inside Drive (for example because Documents
-or Desktop sync to Drive) without Drive choking on them.
+That works too. DriveIgnore is for people who want their projects inside My Drive without Drive choking on
+them.
 
 ## Develop
 
